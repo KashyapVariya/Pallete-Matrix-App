@@ -1,0 +1,41 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "7561a5c60f4eb8e003ec3e4bf0f88022"
+name = "Palette matrix"
+handle = "palette-matrix-37"
+application_url = "https://panels-product-thrown-immediate.trycloudflare.com"
+embedded = true
+
+[build]
+automatically_update_urls_on_dev = true
+include_config_on_deploy = true
+
+[webhooks]
+api_version = "2025-04"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/scopes_update" ]
+  uri = "https://italic-along-nodes-silk.trycloudflare.com/webhooks/app/scopes_update"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/uninstalled" ]
+  uri = "https://italic-along-nodes-silk.trycloudflare.com/webhooks/app/uninstalled"
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = "read_delivery_customizations,read_shipping,write_delivery_customizations,write_fulfillments,write_products,write_shipping"
+
+[auth]
+redirect_urls = [
+  "https://panels-product-thrown-immediate.trycloudflare.com/auth/callback",
+  "https://panels-product-thrown-immediate.trycloudflare.com/auth/shopify/callback",
+  "https://panels-product-thrown-immediate.trycloudflare.com/api/auth/callback"
+]
+
+[app_proxy]
+url = "https://panels-product-thrown-immediate.trycloudflare.com/api/callback"
+subpath = "callback"
+prefix = "apps"
+
+[pos]
+embedded = false
